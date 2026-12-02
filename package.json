@@ -1,0 +1,63 @@
+{
+  "name": "local-sheet",
+  "version": "1.1.0",
+  "description": "本地开源表格工具 - 基于 Electron 与 SheetJS，全部依赖为免费开源协议",
+  "main": "main.js",
+  "author": "LocalSheet",
+  "license": "Apache-2.0",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node tests/core.test.js && node tests/fileio.test.js && node tests/extended.test.js && node tests/features.test.js",
+    "build": "electron-builder --win --x64",
+    "build:dir": "electron-builder --win --x64 --dir",
+    "icon": "node build/make-icon.js"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.localsheet.desktop",
+    "productName": "本地表格",
+    "copyright": "Copyright © 2026 LocalSheet",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "style-reader.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "本地表格"
+    },
+    "portable": {
+      "artifactName": "本地表格-便携版-${version}.exe"
+    },
+    "artifactName": "本地表格-安装版-${version}.${ext}",
+    "compression": "maximum"
+  }
+}

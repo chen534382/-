@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 安全策略：禁止任何外部网络连接，所有资源均来自本地 -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'">
+  <title>本地表格</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 密码锁遮罩：设置密码后启动时显示 -->
+  <div id="lock-screen" class="lock-screen hidden">
+    <div class="lock-card">
+      <div class="lock-mark">▦</div>
+      <h2>本地表格</h2>
+      <p class="lock-tip">该工作簿已设置访问密码，请输入密码继续</p>
+      <input type="password" id="lock-password" placeholder="请输入密码" autocomplete="off" spellcheck="false">
+      <button id="lock-submit" class="primary-btn">解锁</button>
+      <div id="lock-error" class="lock-error"></div>
+      <p class="lock-note">提示：这是简易本地锁，用于防止他人随手打开，并非高强度加密。</p>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- 标题栏 -->
+    <header class="title-bar">
+      <div class="title-left">
+        <span class="app-mark">▦</span>
+        <span class="app-name">本地表格</span>
+        <span class="title-divider"></span>
+        <span id="file-name" class="file-name">未命名工作簿</span>
+        <span id="dirty-mark" class="dirty-mark hidden">●</span>
+      </div>
+      <div class="title-right">
+        <span id="lock-status" class="lock-status">未设密码</span>
+        <button id="btn-lock-setting" class="title-btn" title="设置或移除访问密码">密码锁</button>
+        <button id="btn-about" class="title-btn" title="关于本程序">关于</button>
+      </div>
+    </header>
+
+    <!-- 菜单栏（由 ui.js 动态生成） -->
+    <nav id="menu-bar" class="menu-bar"></nav>
+
+    <!-- 工具栏（由 ui.js 动态生成） -->
+    <div id="tool-bar" class="tool-bar"></div>
+
+    <!-- 编辑栏 -->
+    <div class="formula-bar">
+      <div id="name-box" class="name-box" title="当前单元格地址">A1</div>
+      <div class="fx-label">fx</div>
+      <input id="formula-input" class="formula-input" spellcheck="false"
+             placeholder="输入内容或公式，例如 =SUM(A1:A5)；输入 = 后可选择常用函数">
+      <div id="formula-suggest" class="formula-suggest hidden"></div>
+    </div>
+
+    <!-- 单元格内编辑时的函数预选（跟随单元格定位） -->
+    <div id="cell-suggest" class="formula-suggest cell-suggest hidden"></div>
+
+    <!-- 表格区域 -->
+    <main id="sheet-area" class="sheet-area">
+      <div id="grid-host" class="grid-host"></div>
+    </main>
+
+    <!-- 工作表标签 -->
+    <div class="sheet-tab-bar">
+      <button id="btn-add-sheet" class="tab-add" title="新建工作表">+</button>
+      <div id="tab-list" class="tab-list"></div>
+      <div class="tab-spacer"></div>
+      <span id="sheet-info" class="sheet-info"></span>
+    </div>
+
+    <!-- 状态栏 -->
+    <footer class="status-bar">
+      <span id="status-msg" class="status-msg">就绪</span>
+      <span class="status-spacer"></span>
+      <span id="status-stat" class="status-stat"></span>
+      <span class="status-spacer"></span>
+      <span id="workspace-path" class="status-file" title="默认工作区（当前文件夹）">工作区：当前文件夹</span>
+      <span class="status-spacer"></span>
+      <span id="status-file" class="status-file">本地存储 · 不联网</span>
+    </footer>
+  </div>
+
+  <!-- 隐藏的文件选择器 -->
+  <input type="file" id="file-input" accept=".xlsx,.xlsm,.csv" hidden>
+
+  <!-- 通用弹窗容器（由 ui.js 填充） -->
+  <div id="modal-root"></div>
+
+  <!-- 扩展功能面板容器（打印 / PDF / 绘图 / 转换 / 函数 / 保护 / 幻灯片 / Word） -->
+  <div id="extension-root"></div>
+
+  <!-- 顺序很重要：工具库 -> 数据层 -> 界面层 -> 扩展模块 -> 启动 -->
+  <script src="vendor/xlsx.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/html-docx.js"></script>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/ai-bridge.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/fileio.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ext-print.js"></script>
+  <script src="js/ext-draw.js"></script>
+  <script src="js/ext-convert.js"></script>
+  <script src="js/ext-protect.js"></script>
+  <script src="js/ext-office.js"></script>
+  <script src="js/ext-context.js"></script>
+  <script src="js/ext-find.js"></script>
+  <script src="js/ext-pdfconvert.js"></script>
+  <script src="js/ext-generate.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
